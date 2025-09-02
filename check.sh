@@ -1,0 +1,124 @@
+#!/bin/bash
+
+# This script will check a database for the latest compatible macOS version for the device the script is being run on
+# It will only check for compatibility with Big Sur, Monterey, Ventura, and Sonoma
+
+# Information compiled from the following links:
+# MacOS Compatibility List: https://eshop.macsales.com/guides/Mac_OS_X_Compatibility
+# TalkingMoose's gist compatibilty lists/regex:
+#   Big Sur: https://gist.github.com/talkingmoose/794f7647e7a29d6ef74f8b9233dd44bb
+#   Monterey: https://gist.github.com/talkingmoose/74731895981b14da4ce1d524eeebdf1d
+#   Ventura: https://gist.github.com/talkingmoose/3100dab934baa13a799ba29be62ca357
+#   Sonoma: https://gist.github.com/talkingmoose/1b852e5d4fc8e76b4400ca2e4b3f3ad0
+#   Sequoia: https://gist.github.com/talkingmoose/da84016836b29f125dad78414d0a4413
+
+# Version arrays are updated as of August 2025
+
+# Declare arrays for each MacOS version and compatible devices
+declare -a BigSur=("MacBook10,1" "MacBook9,1" "MacBook8,1" "MacBookAir10,1" "MacBookAir9,1" \
+    "MacBookAir8,2" "MacBookAir8,1" "MacBookAir7,2" "MacBookAir7,2" "MacBookAir7,1" \
+    "MacBookAir6,2" "MacBookAir6,1" "MacBookAir6,2" "MacBookAir6,1" "MacBookPro17,1" \
+    "MacBookPro16,4" "MacBookPro16,3" "MacBookPro16,2" "MacBookPro16,1" "MacBookPro15,4" \
+    "MacBookPro15,3" "MacBookPro15,2" "MacBookPro15,1" "MacBookPro14,3" "MacBookPro14,2" \
+    "MacBookPro14,1" "MacBookPro13,3" "MacBookPro13,2" "MacBookPro13" "Macmini9,1" \
+    "Macmini8,1" "Macmini7,1" "iMac21,2" "iMac21,1" "iMac20,2" "iMac20,1" "iMac19,2" "iMac19,1" \
+    "iMac18,3" "iMac18,2" "iMac18,1" "iMac17,1" "iMac16,2" "iMac16,1" "iMac15,1" "iMac14,4" \
+    "iMacPro1,1" "MacPro7,1" "MacPro6,1")
+
+declare -a Monterey=("Mac13,2" "Mac13,1" "MacBook10,1" "MacBook9,1" "Mac14,2" \
+    "MacBookAir10,1" "MacBookAir9,1" "MacBookAir8,2" "MacBookAir8,1" "MacBookAir7,2" \
+    "MacBookAir7,1" "Mac14,7" "MacBookPro18,4" "MacBookPro18,3" "MacBookPro18,2" \
+    "MacBookPro18,1" "MacBookPro17,1" "MacBookPro16,4" "MacBookPro16,3" "MacBookPro16,2" \
+    "MacBookPro16,1" "MacBookPro15,4" "MacBookPro15,3" "MacBookPro15,2" "MacBookPro15,1" \
+    "MacBookPro14,3" "MacBookPro14,2" "MacBookPro14,1" "MacBookPro13,3" "MacBookPro13,2" \
+    "MacBookPro13,1" "MacBookPro12,1" "MacBookPro11,5" "MacBookPro11,4" "Macmini9,1" \
+    "Macmini8,1" "Macmini7,1" "iMac21,2" "iMac21,1" "iMac20,2" \
+    "iMac20,1" "iMac19,2" "iMac19,1" "iMac18,3" "iMac18,2" \
+    "iMac18,1" "iMac17,1" "iMac16,2" "iMac16,1" "iMacPro1,1" \
+    "MacPro7,1" "MacPro6,1")
+
+declare -a Ventura=("Mac14,10" "Mac14,9" "Mac14,7" "Mac14,6" "Mac14,5" \
+    "MacBookPro18,4" "MacBookPro18,3" "MacBookPro18,2" "MacBookPro18,1" "MacBookPro17,1" \
+    "MacBookPro16,4" "MacBookPro16,3" "MacBookPro16,2" "MacBookPro16,1" "MacBookPro15,4" \
+    "MacBookPro15,3" "MacBookPro15,2" "MacBookPro15,1" "MacBookPro14,3" "MacBookPro14,2" \
+    "MacBookPro14,1" "Mac14,2" "MacBookAir10,1" "MacBookAir9,1" "MacBookAir8,2" \
+    "MacBookAir8,1" "MacBook10,1" "iMacPro1,1" "iMac21,2" "iMac21,1" \
+    "iMac20,2" "iMac20,1" "iMac19,2" "iMac19,1" "iMac18,3" \
+    "iMac18,2" "iMac18,1" "Mac14,3" "Mac14,12" "Macmini9,1" \
+    "Macmini8,1" "Mac13,2" "Mac13,1" "MacPro7,1" "Mac14,14" \
+    "Mac14,13" "Mac14,8" "Mac14,15")
+
+declare -a Sonoma=("Mac15,11" "Mac15,10" "Mac15,9" "Mac15,8" "Mac15,7" \
+    "Mac15,6" "Mac15,3" "Mac14,10" "Mac14,9" "Mac14,7" \
+    "Mac14,6" "Mac14,5" "MacBookPro18,4" "MacBookPro18,3" "MacBookPro18,2" \
+    "MacBookPro18,1" "MacBookPro17,1" "MacBookPro16,4" "MacBookPro16,3" "MacBookPro16,2" \
+    "MacBookPro16,1" "MacBookPro15,4" "MacBookPro15,3" "MacBookPro15,2" "MacBookPro15,1" \
+    "Mac15,12" "Mac14,15" "Mac14,2" "MacBookAir10,1" "MacBookAir9,1" \
+    "MacBookAir8,2" "MacBookAir8,1" "iMacPro1,1" "Mac15,5" "Mac15,4" \
+    "iMac21,2" "iMac21,1" "iMac20,2" "iMac20,1" "iMac19,2" \
+    "iMac19,1" "Mac14,3" "Mac14,12" "Macmini9,1" "Macmini8,1" \
+    "Mac14,14" "Mac14,13" "Mac13,2" "Mac13,1" "Mac14,8" \
+    "MacPro7,1" "Mac15,13")
+
+declare -a Sequoia=("Mac16,8" "Mac16,7" "Mac16,6" "Mac16,5" "Mac16,1" \
+    "Mac15,11" "Mac15,10" "Mac15,9" "Mac15,8" "Mac15,7" \
+    "Mac15,6" "Mac15,3" "Mac14,10" "Mac14,9" "Mac14,7" \
+    "Mac14,6" "Mac14,5" "MacBookPro18,4" "MacBookPro18,3" "MacBookPro18,2" \
+    "MacBookPro18,1" "MacBookPro17,1" "MacBookPro16,4" "MacBookPro16,3" "MacBookPro16,2" \
+    "MacBookPro16,1" "MacBookPro15,4" "MacBookPro15,2" "MacBookPro15,1" "Mac16,13" \
+    "Mac16,12" "Mac15,13" "Mac15,12" "Mac14,15" "Mac14,2" \
+    "MacBookAir10,1" "MacBookAir9,1" "iMacPro1,1" "Mac16,3" "Mac15,5" \
+    "iMac21,2" "iMac21,1" "iMac20,2" "iMac20,1" "iMac19,2" \
+    "iMac19,1" "Mac16,15" "Mac16,11" "Mac16,10" "Mac14,3" \
+    "Mac14,12" "Macmini9,1" "Macmini8,1" "Mac16,9" "Mac15,14" \
+    "Mac14,14" "Mac14,13" "Mac13,2" "Mac13,1" "Mac14,8" \
+    "MacPro7,1")
+
+# Case-insensitive array membership check (Bash 3.2+ safe)
+hasVersion() {
+    local needle model_list
+    needle=$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')   # lowercase search term
+    shift                                                      # shift args so only array remains
+    # join array, lowercase, replace newlines with spaces
+    model_list=$(printf '%s\n' "$@" | tr '[:upper:]' '[:lower:]' | tr -s '\n' ' ')
+    [[ " $model_list " == *" $needle "* ]]
+}
+
+# Main program execution
+
+model=$(sysctl -n hw.model)
+echo "===================="
+echo "Compatible MacOS versions for $model:"
+echo "===================="
+
+if hasVersion "$model" "${Sequoia[@]}"; then
+    echo "Sequoia: COMPATIBLE ✔"
+else
+    echo "Sequoia: Not Compatible"
+fi
+
+if hasVersion "$model" "${Sonoma[@]}"; then
+    echo "Sonoma: COMPATIBLE ✔"
+else
+    echo "Sonoma: Not Compatible"
+fi
+
+if hasVersion "$model" "${Ventura[@]}"; then
+    echo "Ventura: COMPATIBLE ✔"
+else
+    echo "Ventura: Not Compatible"
+fi
+
+if hasVersion "$model" "${Monterey[@]}"; then
+    echo "Monterey: COMPATIBLE ✔"
+else
+    echo "Monterey: Not Compatible"
+fi
+
+if hasVersion "$model" "${BigSur[@]}"; then
+    echo "Big Sur: COMPATIBLE ✔"
+else
+    echo "Big Sur: Not Compatible"
+fi
+
+echo "===================="
