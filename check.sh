@@ -16,14 +16,19 @@
 
 # Declare arrays for each MacOS version and compatible devices
 declare -a BigSur=("MacBook10,1" "MacBook9,1" "MacBook8,1" "MacBookAir10,1" "MacBookAir9,1" \
-    "MacBookAir8,2" "MacBookAir8,1" "MacBookAir7,2" "MacBookAir7,2" "MacBookAir7,1" \
-    "MacBookAir6,2" "MacBookAir6,1" "MacBookAir6,2" "MacBookAir6,1" "MacBookPro17,1" \
-    "MacBookPro16,4" "MacBookPro16,3" "MacBookPro16,2" "MacBookPro16,1" "MacBookPro15,4" \
-    "MacBookPro15,3" "MacBookPro15,2" "MacBookPro15,1" "MacBookPro14,3" "MacBookPro14,2" \
-    "MacBookPro14,1" "MacBookPro13,3" "MacBookPro13,2" "MacBookPro13" "Macmini9,1" \
-    "Macmini8,1" "Macmini7,1" "iMac21,2" "iMac21,1" "iMac20,2" "iMac20,1" "iMac19,2" "iMac19,1" \
-    "iMac18,3" "iMac18,2" "iMac18,1" "iMac17,1" "iMac16,2" "iMac16,1" "iMac15,1" "iMac14,4" \
-    "iMacPro1,1" "MacPro7,1" "MacPro6,1")
+    "MacBookAir8,2" "MacBookAir8,1" "MacBookAir7,2" "MacBookAir7,1" "MacBookAir6,2" \
+    "MacBookAir6,1" "MacBookPro17,1" "MacBookPro16,4" "MacBookPro16,3" "MacBookPro16,2" \
+    "MacBookPro16,1" "MacBookPro15,4" "MacBookPro15,3" "MacBookPro15,2" "MacBookPro15,1" \
+    "MacBookPro14,3" "MacBookPro14,2" "MacBookPro14,1" "MacBookPro13,3" "MacBookPro13,2" \
+    "MacBookPro13,1" "MacBookPro11,5" "MacBookPro11,4" "MacBookPro12,1" "MacBookPro11,3" \
+    "MacBookPro11,2" "MacBookPro11,1" "Macmini9,1" "Macmini8,1" "Macmini7,1" \
+    "iMac21,1" "iMac20,2" "iMac20,1" "iMac19,2" "iMac19,1" \
+    "iMac18,3" "iMac18,2" "iMac18,1" "iMac17,1" "iMac16,2" \
+    "iMac16,1" "iMac15,1" "iMac14,4" "iMacPro1,1" "MacPro7,1" \
+    "MacPro6,1" "MacBookPro18,4" "MacBookPro18,3" "MacBookPro18,2" "MacBookPro18,1" \
+    "MacBookPro17,1" "MacBookAir10,1" "Macmini9,1" "iMac21,2"
+)
+
 
 declare -a Monterey=("Mac13,2" "Mac13,1" "MacBook10,1" "MacBook9,1" "Mac14,2" \
     "MacBookAir10,1" "MacBookAir9,1" "MacBookAir8,2" "MacBookAir8,1" "MacBookAir7,2" \
