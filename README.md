@@ -2,7 +2,7 @@
 
  This script will check a database for the latest compatible macOS version for the device the script is being run on.
  
- It will only check for compatibility with Big Sur, Monterey, Ventura, Sonoma, and Sequoia
+ It will only check for compatibility with Catalina, Big Sur, Monterey, Ventura, Sonoma, and Sequoia
 \=======================================
 
  Information compiled from the following links:
@@ -12,6 +12,8 @@
  <https://eshop.macsales.com/guides/Mac_OS_X_Compatibility>
  
  **TalkingMoose's gist compatibilty lists/regex:**
+ 
+   Catalina: <https://gist.github.com/talkingmoose/14e819d00dc39d767dcf9f3a63a50d1e>
  
    Big Sur: <https://gist.github.com/talkingmoose/794f7647e7a29d6ef74f8b9233dd44bb>
    
